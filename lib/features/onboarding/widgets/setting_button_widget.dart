@@ -30,7 +30,7 @@ class SettingButtonWidget extends StatelessWidget {
         backgroundColor: buttonBackgroundColor ?? AppColors.onPrimaryLight,
       ),
       child: textButton != null
-          ? Text(textButton!, style: AppTextStyles.textStyle14)
+          ? Text(textButton!, style: AppTextStyles.textStyle14Regular)
           : Icon(
               icon!,
               color: textColor ?? AppColors.primaryLight,

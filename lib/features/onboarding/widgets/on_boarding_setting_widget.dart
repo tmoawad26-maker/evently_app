@@ -33,7 +33,7 @@ class OnBoardingSettingWidget extends StatelessWidget {
             Spacer(),
             SettingButtonWidget(
               onPressed: () =>
-                  context.read<LanguageProvider>().changeLanguage('en'),
+                  context.read<LanguageProvider>().changeLanguage(),
               textButton: l10n.english,
               buttonBackgroundColor: languageProvider.lang == 'en'
                   ? selectedColor
@@ -45,7 +45,7 @@ class OnBoardingSettingWidget extends StatelessWidget {
             SizedBox(width: 8.w),
             SettingButtonWidget(
               onPressed: () =>
-                  context.read<LanguageProvider>().changeLanguage('ar'),
+                  context.read<LanguageProvider>().changeLanguage(),
               textButton: l10n.arabic,
               buttonBackgroundColor: languageProvider.lang == 'ar'
                   ? selectedColor

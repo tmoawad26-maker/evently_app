@@ -227,4 +227,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profile => 'Profile';
+
+  @override
+  String get welcomeBack => 'Welcome Back ✨';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categorySport => 'Sport';
+
+  @override
+  String get categoryBirthday => 'Birthday';
+
+  @override
+  String get categoryMeeting => 'Meeting';
+
+  @override
+  String get categoryBookClub => 'Book Club';
+
+  @override
+  String get categoryExhibition => 'Exhibition';
+
+  @override
+  String get eventBirthdayTitle => 'This is a Birthday Party';
+
+  @override
+  String get eventMeetingTitle => 'Meeting for Updating The Development Method';
+
+  @override
+  String get eventExhibitionTitle => 'Art and Design Exhibition';
+
+  @override
+  String get eventSportTitle => 'Community Sports Day';
+
+  @override
+  String get eventBookClubTitle => 'Monthly Book Club';
+
+  @override
+  String get eventBirthdayDate => '21 Jan';
+
+  @override
+  String get eventMeetingDate => '22 Jan';
+
+  @override
+  String get eventExhibitionDate => '23 Jan';
+
+  @override
+  String get eventSportDate => '24 Jan';
+
+  @override
+  String get eventBookClubDate => '25 Jan';
 }

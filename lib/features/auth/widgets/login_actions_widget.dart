@@ -1,5 +1,5 @@
 import 'package:evently_app/core/utils/app_colors.dart';
-import 'package:evently_app/core/utils/app_images.dart';
+import 'package:evently_app/core/utils/assets.dart';
 import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,13 +27,21 @@ class LoginForgotPasswordLink extends StatelessWidget {
         minimumSize: Size(0, 32.h),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
       ),
-      child: Text(label, style: AppTextStyles.textStyle12SemiBold.copyWith(fontSize: 12.sp)),
+      child: Text(
+        label,
+        style: AppTextStyles.textStyle12SemiBold.copyWith(fontSize: 12.sp),
+      ),
     ),
   );
 }
 
 class PrimaryButton extends StatelessWidget {
-  const PrimaryButton({required this.label, required this.onPressed, super.key, required this.isLoading});
+  const PrimaryButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+    required this.isLoading,
+  });
 
   final String label;
   final VoidCallback onPressed;
@@ -47,15 +55,25 @@ class PrimaryButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isDark ? AppColors.primaryDark : AppColors.primaryLight,
+          backgroundColor: isDark
+              ? AppColors.primaryDark
+              : AppColors.primaryLight,
           foregroundColor: AppColors.onPrimaryLight,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13.r)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(13.r),
+          ),
         ),
-        child: isLoading ?
-        Center(child: CircularProgressIndicator(color: AppColors.onPrimaryLight,),)
-        :
-        Text(label, style: AppTextStyles.authButton.copyWith(fontSize: 16.sp)),
+        child: isLoading
+            ? Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.onPrimaryLight,
+                ),
+              )
+            : Text(
+                label,
+                style: AppTextStyles.authButton.copyWith(fontSize: 16.sp),
+              ),
       ),
     );
   }
@@ -83,7 +101,13 @@ class LoginSignupLink extends StatelessWidget {
       alignment: WrapAlignment.center,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        Text(prompt, style: AppTextStyles.authHint.copyWith(color: promptColor, fontSize: 12.sp)),
+        Text(
+          prompt,
+          style: AppTextStyles.authHint.copyWith(
+            color: promptColor,
+            fontSize: 12.sp,
+          ),
+        ),
         TextButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(
@@ -92,7 +116,10 @@ class LoginSignupLink extends StatelessWidget {
             minimumSize: Size(0, 32.h),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: Text(label, style: AppTextStyles.textStyle12SemiBold.copyWith(fontSize: 12.sp)),
+          child: Text(
+            label,
+            style: AppTextStyles.textStyle12SemiBold.copyWith(fontSize: 12.sp),
+          ),
         ),
       ],
     ),
@@ -117,7 +144,13 @@ class AuthDivider extends StatelessWidget {
       Expanded(child: Divider(color: lineColor, thickness: 0.7)),
       Padding(
         padding: EdgeInsets.symmetric(horizontal: 14.w),
-        child: Text(label, style: AppTextStyles.authDivider.copyWith(color: color, fontSize: 13.sp)),
+        child: Text(
+          label,
+          style: AppTextStyles.authDivider.copyWith(
+            color: color,
+            fontSize: 13.sp,
+          ),
+        ),
       ),
       Expanded(child: Divider(color: lineColor, thickness: 0.7)),
     ],
@@ -144,16 +177,22 @@ class LoginGoogleButton extends StatelessWidget {
     child: OutlinedButton(
       onPressed: onPressed,
       style: OutlinedButton.styleFrom(
-        foregroundColor: isDark ? AppColors.primaryDark : AppColors.primaryLight,
-        backgroundColor: isDark ? AppColors.transparent : AppColors.authInputFillLight,
+        foregroundColor: isDark
+            ? AppColors.primaryDark
+            : AppColors.primaryLight,
+        backgroundColor: isDark
+            ? AppColors.transparent
+            : AppColors.authInputFillLight,
         side: BorderSide(color: borderColor),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(13.r)),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(13.r),
+        ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image.asset(
-            AppImages.googleIc,
+            Assets.googleIc,
             width: 23.r,
             height: 23.r,
             fit: BoxFit.contain,

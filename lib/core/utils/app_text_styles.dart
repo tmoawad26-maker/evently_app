@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract class AppTextStyles {
-  static const TextStyle textStyle14 = TextStyle(
+  static const TextStyle textStyle14Regular = TextStyle(
     fontSize: 14,
     fontWeight: .w400,
   );

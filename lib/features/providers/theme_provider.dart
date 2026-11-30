@@ -8,6 +8,7 @@ class ThemeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get isDark => themeMode == ThemeMode.dark;
   void setTheme(ThemeMode mode) {
     if (themeMode == mode) return;
     themeMode = mode;

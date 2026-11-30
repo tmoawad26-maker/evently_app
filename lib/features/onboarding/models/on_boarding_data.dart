@@ -1,4 +1,4 @@
-import 'package:evently_app/core/utils/app_images.dart';
+import 'package:evently_app/core/utils/assets.dart';
 
 class OnBoardingData {
   const OnBoardingData({
@@ -17,25 +17,22 @@ class OnBoardingData {
 
   static const pages = [
     OnBoardingData(
-      lightImage: AppImages.onBoardingLight1,
-      darkImage: AppImages.onBoardingDark1,
+      lightImage: Assets.onBoardingLight1,
+      darkImage: Assets.onBoardingDark1,
       titleKey: 'findEventsTitle',
       descriptionKey: 'findEventsDescription',
     ),
     OnBoardingData(
-      lightImage: AppImages.onBoardingLight3,
-      darkImage: AppImages.onBoardingPlanning,
+      lightImage: Assets.onBoardingLight3,
+      darkImage: Assets.onBoardingPlanning,
       titleKey: 'eventPlanningTitle',
       descriptionKey: 'eventPlanningDescription',
     ),
     OnBoardingData(
-      lightImage: AppImages.onBoardingLight4,
-      darkImage: AppImages.onBoardingSharing,
+      lightImage: Assets.onBoardingLight4,
+      darkImage: Assets.onBoardingSharing,
       titleKey: 'shareMomentsTitle',
       descriptionKey: 'shareMomentsDescription',
     ),
   ];
-
-  
-
 }

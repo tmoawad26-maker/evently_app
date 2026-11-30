@@ -1,10 +1,10 @@
 import 'package:evently_app/core/utils/app_colors.dart';
-import 'package:evently_app/core/utils/app_images.dart';
+import 'package:evently_app/core/utils/assets.dart';
 import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:evently_app/core/utils/auth_validator.dart';
-import 'package:evently_app/core/utils/show_message.dart';
+import 'package:evently_app/core/helpers/show_message.dart';
 import 'package:evently_app/features/auth/manager/auth_provider.dart';
-import 'package:evently_app/features/auth/services/firebase_service.dart';
+import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/features/auth/widgets/login_actions_widget.dart';
 import 'package:evently_app/features/auth/widgets/login_input_widget.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
@@ -49,7 +49,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ? AppColors.unSelectIconColorDark
         : AppColors.authMutedLight;
     final border = isDark ? AppColors.primaryLight : AppColors.authInputBorder;
-    FirebaseService firebaseService = FirebaseService();
+    FirebaseUtils firebaseService = FirebaseUtils();
     return ChangeNotifierProvider(
       create: (BuildContext context) => AuthProvider(firebaseService),
       child: Scaffold(
@@ -66,7 +66,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       CustomAppBar(accent: accent, l10n: l10n, isDark: isDark),
                       SizedBox(height: 12.h),
                       Image.asset(
-                        AppImages.imagesChangeSetting,
+                        Assets.imagesChangeSetting,
                         height: 260.h,
                         fit: BoxFit.contain,
                       ),
@@ -118,5 +118,3 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 }
-
-
