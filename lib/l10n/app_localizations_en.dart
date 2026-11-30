@@ -21,7 +21,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get arabic => 'Arabic';
 
   @override
-  String get anglish => 'English';
+  String get english => 'English';
 
   @override
   String get theme => 'Theme';

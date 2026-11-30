@@ -21,7 +21,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get arabic => 'العربية';
 
   @override
-  String get anglish => 'English';
+  String get english => 'الإنجليزية';
 
   @override
   String get theme => 'المظهر';

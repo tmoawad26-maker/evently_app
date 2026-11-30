@@ -122,11 +122,11 @@ abstract class AppLocalizations {
   /// **'Arabic'**
   String get arabic;
 
-  /// No description provided for @anglish.
+  /// No description provided for @english.
   ///
   /// In en, this message translates to:
   /// **'English'**
-  String get anglish;
+  String get english;
 
   /// No description provided for @theme.
   ///
