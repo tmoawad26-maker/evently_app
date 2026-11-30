@@ -1,42 +1,46 @@
-import 'package:evently_app/core/utils/app_colors.dart';
-import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SettingButtonWidget extends StatelessWidget {
   const SettingButtonWidget({
     super.key,
     required this.onPressed,
+    required this.buttonBackgroundColor,
+    required this.textColor,
     this.textButton,
-    this.textColor,
-    this.buttonBackgroundColor,
     this.icon,
     this.tooltip,
-  }) : assert(
-         (textButton != null) != (icon != null),
-         'Please enter text or icon',
-       );
+  }) : assert(textButton != null || icon != null);
+
   final VoidCallback onPressed;
+  final Color buttonBackgroundColor;
+  final Color textColor;
   final String? textButton;
   final IconData? icon;
   final String? tooltip;
-  final Color? textColor, buttonBackgroundColor;
+
   @override
   Widget build(BuildContext context) {
-    final button = FilledButton(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        foregroundColor: textColor ?? AppColors.primaryLight,
-        backgroundColor: buttonBackgroundColor ?? AppColors.onPrimaryLight,
-      ),
-      child: textButton != null
-          ? Text(textButton!, style: AppTextStyles.textStyle14Regular)
-          : Icon(
-              icon!,
-              color: textColor ?? AppColors.primaryLight,
-              semanticLabel: tooltip,
+    final child = textButton != null
+        ? Text(textButton!, style: TextStyle(color: textColor))
+        : Icon(icon, color: textColor, size: 20.sp);
+
+    return SizedBox(
+      height: 40.h,
+      child: Material(
+        color: buttonBackgroundColor,
+        borderRadius: BorderRadius.circular(10.r),
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: BorderRadius.circular(10.r),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
+            child: Center(
+              child: tooltip == null ? child : Tooltip(message: tooltip!, child: child),
             ),
+          ),
+        ),
+      ),
     );
-    return tooltip == null ? button : Tooltip(message: tooltip!, child: button);
   }
 }

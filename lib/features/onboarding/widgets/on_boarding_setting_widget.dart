@@ -1,8 +1,8 @@
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/app_text_styles.dart';
-import 'package:evently_app/features/onboarding/widgets/setting_button_widget.dart';
 import 'package:evently_app/features/providers/language_provider.dart';
 import 'package:evently_app/features/providers/theme_provider.dart';
+import 'package:evently_app/features/onboarding/widgets/setting_button_widget.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
