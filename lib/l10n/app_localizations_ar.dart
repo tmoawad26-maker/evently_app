@@ -224,4 +224,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profile => 'الملف الشخصي';
+
+  @override
+  String get welcomeBack => 'مرحباً بعودتك ✨';
+
+  @override
+  String get categoryAll => 'الكل';
+
+  @override
+  String get categorySport => 'رياضة';
+
+  @override
+  String get categoryBirthday => 'عيد ميلاد';
+
+  @override
+  String get categoryMeeting => 'اجتماع';
+
+  @override
+  String get categoryBookClub => 'نادي الكتاب';
+
+  @override
+  String get categoryExhibition => 'معرض';
+
+  @override
+  String get eventBirthdayTitle => 'حفل عيد ميلاد';
+
+  @override
+  String get eventMeetingTitle => 'اجتماع لتحديث أسلوب التطوير';
+
+  @override
+  String get eventExhibitionTitle => 'معرض الفن والتصميم';
+
+  @override
+  String get eventSportTitle => 'يوم رياضي مجتمعي';
+
+  @override
+  String get eventBookClubTitle => 'نادي الكتاب الشهري';
+
+  @override
+  String get eventBirthdayDate => '٢١ يناير';
+
+  @override
+  String get eventMeetingDate => '٢٢ يناير';
+
+  @override
+  String get eventExhibitionDate => '٢٣ يناير';
+
+  @override
+  String get eventSportDate => '٢٤ يناير';
+
+  @override
+  String get eventBookClubDate => '٢٥ يناير';
 }

@@ -505,6 +505,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get profile;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back ✨'**
+  String get welcomeBack;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
+
+  /// No description provided for @categorySport.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport'**
+  String get categorySport;
+
+  /// No description provided for @categoryBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthday'**
+  String get categoryBirthday;
+
+  /// No description provided for @categoryMeeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting'**
+  String get categoryMeeting;
+
+  /// No description provided for @categoryBookClub.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Club'**
+  String get categoryBookClub;
+
+  /// No description provided for @categoryExhibition.
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition'**
+  String get categoryExhibition;
+
+  /// No description provided for @eventBirthdayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a Birthday Party'**
+  String get eventBirthdayTitle;
+
+  /// No description provided for @eventMeetingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting for Updating The Development Method'**
+  String get eventMeetingTitle;
+
+  /// No description provided for @eventExhibitionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Art and Design Exhibition'**
+  String get eventExhibitionTitle;
+
+  /// No description provided for @eventSportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Community Sports Day'**
+  String get eventSportTitle;
+
+  /// No description provided for @eventBookClubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Book Club'**
+  String get eventBookClubTitle;
+
+  /// No description provided for @eventBirthdayDate.
+  ///
+  /// In en, this message translates to:
+  /// **'21 Jan'**
+  String get eventBirthdayDate;
+
+  /// No description provided for @eventMeetingDate.
+  ///
+  /// In en, this message translates to:
+  /// **'22 Jan'**
+  String get eventMeetingDate;
+
+  /// No description provided for @eventExhibitionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'23 Jan'**
+  String get eventExhibitionDate;
+
+  /// No description provided for @eventSportDate.
+  ///
+  /// In en, this message translates to:
+  /// **'24 Jan'**
+  String get eventSportDate;
+
+  /// No description provided for @eventBookClubDate.
+  ///
+  /// In en, this message translates to:
+  /// **'25 Jan'**
+  String get eventBookClubDate;
 }
 
 class _AppLocalizationsDelegate

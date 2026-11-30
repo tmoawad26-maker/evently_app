@@ -178,7 +178,7 @@ abstract class AppTheme {
       headlineSmall: AppTextStyles.textStyle20.copyWith(color: titleColor),
       titleLarge: AppTextStyles.textStyle18.copyWith(color: bodyColor),
       titleMedium: AppTextStyles.textStyle16.copyWith(color: bodyColor),
-      titleSmall: AppTextStyles.textStyle14.copyWith(
+      titleSmall: AppTextStyles.textStyle14Regular.copyWith(
         color: bodyColor,
         fontWeight: FontWeight.w600,
       ),
@@ -187,7 +187,7 @@ abstract class AppTheme {
         color: bodyColor,
         fontWeight: FontWeight.w400,
       ),
-      bodyMedium: AppTextStyles.textStyle14.copyWith(color: bodyColor),
+      bodyMedium: AppTextStyles.textStyle14Regular.copyWith(color: bodyColor),
       bodySmall: AppTextStyles.authHint.copyWith(color: mutedColor),
       // Labels
       labelLarge: AppTextStyles.authButton.copyWith(

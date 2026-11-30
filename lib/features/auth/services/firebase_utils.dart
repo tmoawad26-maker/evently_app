@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import '../models/app_user.dart';
 
-class FirebaseService {
+class FirebaseUtils {
   /// handle authentication
   final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
   final FirebaseFailure _firebaseFailure = FirebaseFailure();
@@ -30,6 +30,7 @@ class FirebaseService {
         email: email,
         password: password,
       );
+      // userCredential.user?.updateProfile(displayName: name);
       final user = AppUser(
         id: userCredential.user!.uid,
         email: email,
@@ -40,9 +41,7 @@ class FirebaseService {
       userCollection().doc(user.id).set(user);
       return user;
     } on FirebaseAuthException catch (e) {
-      throw Exception(
-        _firebaseFailure.getFirebaseAuthErrorMessage(e),
-      );
+      throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
     } catch (e) {
       throw Exception(e.toString());
     }
@@ -60,18 +59,20 @@ class FirebaseService {
       final snapshots = await userCollection().doc(credential.user?.uid).get();
       return snapshots.data();
     } on FirebaseAuthException catch (e) {
-      throw Exception(
-        _firebaseFailure.getFirebaseAuthErrorMessage(e),
-      );
+      throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
     }
   }
-   Future<void> resetPassword({required String email}) async {
-      try {
-        await  _firebaseAuth.sendPasswordResetEmail(email: email);
-      }on FirebaseAuthException catch (e) {
-        throw Exception(
-          _firebaseFailure.getFirebaseAuthErrorMessage(e),
-        );
-      }
+
+  Future<void> resetPassword({required String email}) async {
+    try {
+      await _firebaseAuth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (e) {
+      throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
     }
+  }
+
+  /// display name in home screen
+static  String displayUserName(String? userName) {
+    return userName ?? "";
+  }
 }

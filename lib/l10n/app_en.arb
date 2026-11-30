@@ -66,5 +66,22 @@
   "authGenericError": "An authentication error occurred. Please try again.",
   "home": "Home",
   "favourites": "Favourites",
-  "profile": "Profile"
+  "profile": "Profile",
+  "welcomeBack": "Welcome Back ✨",
+  "categoryAll": "All",
+  "categorySport": "Sport",
+  "categoryBirthday": "Birthday",
+  "categoryMeeting": "Meeting",
+  "categoryBookClub": "Book Club",
+  "categoryExhibition": "Exhibition",
+  "eventBirthdayTitle": "This is a Birthday Party",
+  "eventMeetingTitle": "Meeting for Updating The Development Method",
+  "eventExhibitionTitle": "Art and Design Exhibition",
+  "eventSportTitle": "Community Sports Day",
+  "eventBookClubTitle": "Monthly Book Club",
+  "eventBirthdayDate": "21 Jan",
+  "eventMeetingDate": "22 Jan",
+  "eventExhibitionDate": "23 Jan",
+  "eventSportDate": "24 Jan",
+  "eventBookClubDate": "25 Jan"
 }

@@ -1,5 +1,5 @@
 import 'package:evently_app/core/utils/app_colors.dart';
-import 'package:evently_app/core/utils/app_images.dart';
+import 'package:evently_app/core/utils/assets.dart';
 import 'package:evently_app/core/routing/routes.dart';
 import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:evently_app/features/onboarding/models/on_boarding_data.dart';
@@ -58,118 +58,133 @@ class _OnBoardingWidgetState extends State<OnBoardingWidget> {
     _pageController.dispose();
     super.dispose();
   }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isLastPage = _pageIndex == OnBoardingData.pages.length - 1;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final titleColor = isDark ? AppColors.onSurfaceDark : AppColors.onSurfaceLight;
-    final mutedColor = isDark ? AppColors.onboardingSubtitleDark : AppColors.onSecondaryLight;
+    final titleColor = isDark
+        ? AppColors.onSurfaceDark
+        : AppColors.onSurfaceLight;
+    final mutedColor = isDark
+        ? AppColors.onboardingSubtitleDark
+        : AppColors.onSecondaryLight;
     final accentColor = isDark ? AppColors.primaryDark : AppColors.primaryLight;
 
     return DecoratedBox(
-      decoration: BoxDecoration(color: Theme.of(context).scaffoldBackgroundColor),
+      decoration: BoxDecoration(
+        color: Theme.of(context).scaffoldBackgroundColor,
+      ),
       child: SafeArea(
         minimum: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 8.h),
         child: Column(
           children: [
-              SizedBox(
-                height: 44.h,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Image.asset(
-                      isDark ? AppImages.imagesEventlyLogoDark : AppImages.imagesEventlyLogo,
-                      width: 132.w,
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: _pageIndex == 0
-                          ? const SizedBox(width: 32)
-                          : HeaderPreviousButton(icon: Icons.chevron_left, onPressed: _previousPage),
-                    ),
-                    if (!isLastPage)
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: TextButton(
-                          onPressed: _goToLogin,
-                          style: TextButton.styleFrom(
-                            foregroundColor: titleColor,
-                            side: BorderSide(color: accentColor),
-                            minimumSize: Size(54.w, 30.h),
-                            padding: EdgeInsets.symmetric(horizontal: 10.w),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(8.r),
-                            ),
+            SizedBox(
+              height: 44.h,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.asset(
+                    isDark
+                        ? Assets.imagesEventlyLogoDark
+                        : Assets.imagesEventlyLogo,
+                    width: 132.w,
+                  ),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: _pageIndex == 0
+                        ? const SizedBox(width: 32)
+                        : HeaderPreviousButton(
+                            icon: Icons.chevron_left,
+                            onPressed: _previousPage,
                           ),
-                          child: Text(l10n.skip),
+                  ),
+                  if (!isLastPage)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton(
+                        onPressed: _goToLogin,
+                        style: TextButton.styleFrom(
+                          foregroundColor: titleColor,
+                          side: BorderSide(color: accentColor),
+                          minimumSize: Size(54.w, 30.h),
+                          padding: EdgeInsets.symmetric(horizontal: 10.w),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                        ),
+                        child: Text(l10n.skip),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PageView.builder(
+                controller: _pageController,
+                itemCount: OnBoardingData.pages.length,
+                onPageChanged: (index) => setState(() => _pageIndex = index),
+                itemBuilder: (context, index) {
+                  final page = OnBoardingData.pages[index];
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(4.w, 8.h, 4.w, 4.h),
+                          child: Image.asset(
+                            page.imageFor(isDark),
+                            fit: BoxFit.contain,
+                            width: double.infinity,
+                          ),
                         ),
                       ),
-                  ],
-                ),
+                      CustomSmoothIndicator(
+                        pages: OnBoardingData.pages,
+                        pageIndex: _pageIndex,
+                      ),
+                      SizedBox(height: 14.h),
+                      Text(
+                        _localizedText(l10n, page.titleKey),
+                        style: AppTextStyles.textStyle16.copyWith(
+                          color: titleColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
+                      Text(
+                        _localizedText(l10n, page.descriptionKey),
+                        style: AppTextStyles.textStyle14Regular.copyWith(
+                          color: mutedColor,
+                          height: 1.42,
+                        ),
+                      ),
+                      SizedBox(height: 12.h),
+                    ],
+                  );
+                },
               ),
-              Expanded(
-                child: PageView.builder(
-                  controller: _pageController,
-                  itemCount: OnBoardingData.pages.length,
-                  onPageChanged: (index) => setState(() => _pageIndex = index),
-                  itemBuilder: (context, index) {
-                    final page = OnBoardingData.pages[index];
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Padding(
-                            padding: EdgeInsets.fromLTRB(4.w, 8.h, 4.w, 4.h),
-                            child: Image.asset(
-                              page.imageFor(isDark),
-                              fit: BoxFit.contain,
-                              width: double.infinity,
-                            ),
-                          ),
-                        ),
-                        CustomSmoothIndicator(pages: OnBoardingData.pages, pageIndex: _pageIndex),
-                        SizedBox(height: 14.h),
-                        Text(
-                          _localizedText(l10n, page.titleKey),
-                          style: AppTextStyles.textStyle16.copyWith(
-                            color: titleColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        SizedBox(height: 8.h),
-                        Text(
-                          _localizedText(l10n, page.descriptionKey),
-                          style: AppTextStyles.textStyle14.copyWith(
-                            color: mutedColor,
-                            height: 1.42,
-                          ),
-                        ),
-                        SizedBox(height: 12.h),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              SizedBox(height: 12.h),
-              const OnBoardingSettingWidget(),
-              SizedBox(height: 12.h),
-              SizedBox(
-                width: double.infinity,
-                height: 44.h,
-                child: ElevatedButton(
-                  onPressed: _nextPage,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: accentColor,
-                    foregroundColor: AppColors.onPrimaryLight,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12.r),
-                    ),
+            ),
+            SizedBox(height: 12.h),
+            const OnBoardingSettingWidget(),
+            SizedBox(height: 12.h),
+            SizedBox(
+              width: double.infinity,
+              height: 44.h,
+              child: ElevatedButton(
+                onPressed: _nextPage,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: accentColor,
+                  foregroundColor: AppColors.onPrimaryLight,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Text(isLastPage ? l10n.getStarted : l10n.next),
                 ),
+                child: Text(isLastPage ? l10n.getStarted : l10n.next),
               ),
+            ),
           ],
         ),
       ),

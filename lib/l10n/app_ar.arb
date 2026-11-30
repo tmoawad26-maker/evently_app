@@ -66,5 +66,22 @@
   "authGenericError": "حدث خطأ في المصادقة. يرجى المحاولة مرة أخرى.",
   "home": "الصفحة الرئيسية",
   "favourites": "المفضلة",
-  "profile": "الملف الشخصي"
+  "profile": "الملف الشخصي",
+  "welcomeBack": "مرحباً بعودتك ✨",
+  "categoryAll": "الكل",
+  "categorySport": "رياضة",
+  "categoryBirthday": "عيد ميلاد",
+  "categoryMeeting": "اجتماع",
+  "categoryBookClub": "نادي الكتاب",
+  "categoryExhibition": "معرض",
+  "eventBirthdayTitle": "حفل عيد ميلاد",
+  "eventMeetingTitle": "اجتماع لتحديث أسلوب التطوير",
+  "eventExhibitionTitle": "معرض الفن والتصميم",
+  "eventSportTitle": "يوم رياضي مجتمعي",
+  "eventBookClubTitle": "نادي الكتاب الشهري",
+  "eventBirthdayDate": "٢١ يناير",
+  "eventMeetingDate": "٢٢ يناير",
+  "eventExhibitionDate": "٢٣ يناير",
+  "eventSportDate": "٢٤ يناير",
+  "eventBookClubDate": "٢٥ يناير"
 }
