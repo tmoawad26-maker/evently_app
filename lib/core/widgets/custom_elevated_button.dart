@@ -9,10 +9,12 @@ class CustomElevatedButton extends StatelessWidget {
     required this.textButton,
     this.backgroundButton,
     required this.onPressed,
+    required this.isLoading,
   });
   final String textButton;
   final Color? backgroundButton;
   final VoidCallback onPressed;
+  final bool isLoading;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -21,15 +23,23 @@ class CustomElevatedButton extends StatelessWidget {
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundButton ?? AppColors.primaryLight,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           minimumSize: Size.fromHeight(55.h),
         ),
-        child: Text(
-          textButton,
-          style: AppTextStyles.textStyle20.copyWith(
-            color: AppColors.onPrimaryLight,
-          ),
-        ),
+        child: isLoading
+            ? Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.onPrimaryLight,
+                ),
+              )
+            : Text(
+                textButton,
+                style: AppTextStyles.textStyle20.copyWith(
+                  color: AppColors.onPrimaryLight,
+                ),
+              ),
       ),
     );
   }

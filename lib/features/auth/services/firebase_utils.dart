@@ -36,7 +36,7 @@ class FirebaseUtils {
         email: email,
         name: name,
       );
-
+        // userCredential.user?.updateDisplayName(name);
       /// add user in user collection
       userCollection().doc(user.id).set(user);
       return user;
@@ -56,6 +56,7 @@ class FirebaseUtils {
         email: email,
         password: password,
       );
+      // credential.user?.updateDisplayName(name);
       final snapshots = await userCollection().doc(credential.user?.uid).get();
       return snapshots.data();
     } on FirebaseAuthException catch (e) {
@@ -70,9 +71,11 @@ class FirebaseUtils {
       throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
     }
   }
-
-  /// display name in home screen
-static  String displayUserName(String? userName) {
-    return userName ?? "";
-  }
+   Future<void> logOut() async {
+     try {
+     await  _firebaseAuth.signOut();
+     } on FirebaseAuthException catch (e) {
+       throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
+     }
+    }
 }
