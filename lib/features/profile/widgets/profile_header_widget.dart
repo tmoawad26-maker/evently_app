@@ -1,7 +1,7 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/utils/assets.dart';
-import 'package:evently_app/core/utils/app_text_styles.dart';
-import 'package:evently_app/l10n/app_localizations.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -10,6 +10,8 @@ class ProfileHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    var theme = Theme.of(context);
+    var user = FirebaseAuth.instance.currentUser!;
     return Row(
       children: [
         Container(
@@ -35,21 +37,17 @@ class ProfileHeaderWidget extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                AppLocalizations.of(context)!.userName,
+                  user.displayName ?? "",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.textStyle20.copyWith(
-                  color: AppColors.onPrimaryLight,
-                ),
+                style: theme.textTheme.headlineLarge
               ),
               SizedBox(height: 8.h),
               Text(
-                AppLocalizations.of(context)!.email,
+                user.email ?? "",
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.textStyle16.copyWith(
-                  color: AppColors.onPrimaryLight,
-                ),
+                style: theme.textTheme.titleMedium
               ),
             ],
           ),

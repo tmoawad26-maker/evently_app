@@ -59,4 +59,13 @@ class AuthProvider extends ChangeNotifier {
     isLoading = false;
     notifyListeners();
   }
+  Future<void> logOut() async {
+    isLoading = true;
+    notifyListeners();
+    try {
+      await firebaseService.logOut();
+    } catch (e) {
+      _errorMessage = e.toString().replaceFirst('Exception: ', '');
+    }
+  }
 }

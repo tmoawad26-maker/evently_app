@@ -1,5 +1,7 @@
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/widgets/custom_elevated_button.dart';
+import 'package:evently_app/features/auth/manager/auth_provider.dart';
+import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/features/profile/widgets/setting_profile_widget.dart';
 import 'package:evently_app/features/providers/language_provider.dart';
 import 'package:evently_app/features/providers/theme_provider.dart';
@@ -37,14 +39,29 @@ class CustomProfileBody extends StatelessWidget {
             },
           ),
           Spacer(),
-          CustomElevatedButton(
-            textButton: locale.logout,
-            onPressed: () {},
-            backgroundButton: AppColors.logoutLight,
-          ),
+          ChangeNotifierProvider(
+  create: (context) => AuthProvider(FirebaseUtils()),
+  child: Consumer<AuthProvider>(
+    builder: (context, authProvider, child) {
+     return  CustomElevatedButton(
+        isLoading: authProvider.isLoading,
+        textButton: locale.logout,
+        onPressed: () {
+          _logOut(authProvider, context);
+        },
+        backgroundButton: AppColors.logoutLight,
+      );
+    },
+  ),
+),
           SizedBox(height: 32.h),
         ],
       ),
     );
+  }
+
+  void _logOut(AuthProvider authProvider,BuildContext context) {
+     authProvider.logOut();
+     Navigator.pop(context);
   }
 }
