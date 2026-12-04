@@ -1,6 +1,16 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
 class FirebaseFailure {
+  String mapFirestoreError(String code) {
+    return switch (code) {
+      'permission-denied' => 'You do not have permission to access this data.',
+      'unavailable' => 'The service is unavailable. Check your connection and try again.',
+      'not-found' => 'The requested data could not be found.',
+      'already-exists' => 'This data already exists.',
+      _ => 'A database error occurred. Please try again.',
+    };
+  }
+
   String getFirebaseAuthErrorMessage(FirebaseAuthException e) {
     return switch (e.code) {
       'invalid-credential' => 'Invalid email or password. Please try again.',

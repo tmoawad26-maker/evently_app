@@ -8,6 +8,7 @@ class EventsProvider extends ChangeNotifier {
   List<Event> events = [];
   bool isLoading = false;
   String? errorMessage;
+  List<Event> favouriteEvents = [];
   Future<void> addEvents(Event event) async {
     errorMessage = null;
     isLoading = true;
@@ -43,5 +44,23 @@ class EventsProvider extends ChangeNotifier {
   List<Event> eventsForCategory(String eventType) {
     if (eventType == 'All') return events;
     return events.where((event) => event.eventType == eventType).toList();
+  }
+
+  void toggleFavourites(Event event) {
+    event.isFavourite = !event.isFavourite;
+    FirebaseUtils.updateFavouriteEvents(event);
+    notifyListeners();
+  }
+
+  Future<void> getFavouriteEvents() async {
+    favouriteEvents = await FirebaseUtils.getFavouriteEvents();
+    notifyListeners();
+  }
+
+  void streamEvents() {
+    FirebaseUtils.streamEvents().listen((event) {
+      events = event;
+      notifyListeners();
+    });
   }
 }

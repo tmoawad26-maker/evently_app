@@ -1,7 +1,9 @@
+import 'package:evently_app/core/providers/events_provider.dart';
 import 'package:evently_app/features/home/models/event_model.dart';
 import 'package:evently_app/features/home/widgets/event_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class EventListView extends StatelessWidget {
   const EventListView({
@@ -17,10 +19,10 @@ class EventListView extends StatelessWidget {
       separatorBuilder: (context, index) => SizedBox(height: 16.h),
       itemBuilder: (context, index) {
         final event = events[index];
-        final isDark = Theme.of(context).brightness == Brightness.dark;
         return EventCard(
-          event: event,
-          onFavoriteTap: () {},
+          event: event, onFavouriteTap: () {
+          context.read<EventsProvider>().toggleFavourites(event);
+        },
         );
       },
     );

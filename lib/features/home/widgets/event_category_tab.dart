@@ -25,20 +25,21 @@ class EventCategoryTab extends StatelessWidget {
       indicatorSize: TabBarIndicatorSize.tab,
       dividerHeight: 0,
       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      labelPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       unselectedLabelColor: theme.colorScheme.primary,
       tabs: [
-        ActiveCategoryTab(
-          controller: tabController,
-          index: 0,
-          text: l10n.categoryAll,
-          icon: Icons.grid_view_rounded,
-          theme: theme,
-        ),
+        // ActiveCategoryTab(
+        //   controller: tabController,
+        //   index: 0,
+        //   text: l10n.categoryAll,
+        //   icon: Icons.grid_view_rounded,
+        //   theme: theme,
+        // ),
         ...EventCategoryModel.tabBars.asMap().entries.map((entry) {
           final category = entry.value;
           return ActiveCategoryTab(
             controller: tabController,
-            index: entry.key + 1,
+            index: entry.key,
             text: category.localizedText(l10n),
             icon: category.iconPath,
             theme: theme,

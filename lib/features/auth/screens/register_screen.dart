@@ -4,7 +4,6 @@ import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:evently_app/core/utils/auth_validator.dart';
 import 'package:evently_app/core/helpers/show_message.dart';
 import 'package:evently_app/features/auth/manager/auth_provider.dart';
-import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/features/auth/widgets/login_actions_widget.dart';
 import 'package:evently_app/features/auth/widgets/login_input_widget.dart';
 import 'package:evently_app/features/auth/widgets/login_logo_widget.dart';
@@ -77,9 +76,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ? AppColors.unSelectIconColorDark
         : AppColors.authMutedLight;
     final border = isDark ? AppColors.primaryLight : AppColors.authInputBorder;
-    final FirebaseUtils firebaseService = FirebaseUtils();
     return ChangeNotifierProvider<AuthProvider>(
-      create: (BuildContext context) => AuthProvider(firebaseService),
+      create: (BuildContext context) => AuthProvider(),
       child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(
