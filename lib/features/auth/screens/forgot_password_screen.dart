@@ -4,7 +4,6 @@ import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:evently_app/core/utils/auth_validator.dart';
 import 'package:evently_app/core/helpers/show_message.dart';
 import 'package:evently_app/features/auth/manager/auth_provider.dart';
-import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/features/auth/widgets/login_actions_widget.dart';
 import 'package:evently_app/features/auth/widgets/login_input_widget.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
@@ -31,11 +30,15 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  void _resetPassword(AppLocalizations l10n, AuthProvider authProvider) {
+  Future<void> _resetPassword(AppLocalizations l10n, AuthProvider authProvider) async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState!.validate())) return;
+    await authProvider.resetPassword(email: _emailController.text.trim());
     if (!mounted) return;
-    authProvider.resetPassword(email: _emailController.text);
+    if (authProvider.errorMessage.isNotEmpty) {
+      showMessage(authProvider.errorMessage, context, StatusType.error);
+      return;
+    }
     showMessage("Check Your Email", context, StatusType.success);
   }
 
@@ -49,9 +52,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ? AppColors.unSelectIconColorDark
         : AppColors.authMutedLight;
     final border = isDark ? AppColors.primaryLight : AppColors.authInputBorder;
-    FirebaseUtils firebaseService = FirebaseUtils();
     return ChangeNotifierProvider(
-      create: (BuildContext context) => AuthProvider(firebaseService),
+      create: (BuildContext context) => AuthProvider(),
       child: Scaffold(
         body: SafeArea(
           child: SingleChildScrollView(

@@ -4,7 +4,6 @@ import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:evently_app/core/utils/auth_validator.dart';
 import 'package:evently_app/core/helpers/show_message.dart';
 import 'package:evently_app/features/auth/manager/auth_provider.dart';
-import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:evently_app/features/auth/widgets/login_actions_widget.dart';
 import 'package:evently_app/features/auth/widgets/login_input_widget.dart';
@@ -68,7 +67,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ? AppColors.primaryLight
         : AppColors.authInputBorder;
     return ChangeNotifierProvider<AuthProvider>(
-      create: (_) => AuthProvider(FirebaseUtils()),
+      create: (_) => AuthProvider(),
       child: Builder(
         builder: (providerContext) {
           final authProvider = providerContext.watch<AuthProvider>();

@@ -1,7 +1,6 @@
 import 'package:evently_app/core/utils/app_colors.dart';
 import 'package:evently_app/core/widgets/custom_elevated_button.dart';
 import 'package:evently_app/features/auth/manager/auth_provider.dart';
-import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/features/profile/widgets/setting_profile_widget.dart';
 import 'package:evently_app/features/providers/language_provider.dart';
 import 'package:evently_app/features/providers/theme_provider.dart';
@@ -39,29 +38,34 @@ class CustomProfileBody extends StatelessWidget {
             },
           ),
           Spacer(),
-          ChangeNotifierProvider(
-  create: (context) => AuthProvider(FirebaseUtils()),
-  child: Consumer<AuthProvider>(
-    builder: (context, authProvider, child) {
-     return  CustomElevatedButton(
-        isLoading: authProvider.isLoading,
-        textButton: locale.logout,
-        onPressed: () {
-          _logOut(authProvider, context);
-        },
-        backgroundButton: AppColors.logoutLight,
-      );
-    },
-  ),
-),
+          ChangeNotifierProvider<AuthProvider>(
+            create: (context) => AuthProvider(),
+            child: Consumer<AuthProvider>(
+              builder: (context, authProvider, child) {
+                return CustomElevatedButton(
+                  isLoading: authProvider.isLoading,
+                  textButton: locale.logout,
+                  onPressed: () => _logOut(authProvider, context),
+                  backgroundButton: AppColors.logoutLight,
+                );
+              },
+            ),
+          ),
           SizedBox(height: 32.h),
         ],
       ),
     );
   }
 
-  void _logOut(AuthProvider authProvider,BuildContext context) {
-     authProvider.logOut();
-     Navigator.pop(context);
+  Future<void> _logOut(AuthProvider authProvider, BuildContext context) async {
+    await authProvider.logOut();
+    if (!context.mounted) return;
+    if (authProvider.errorMessage.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(authProvider.errorMessage)),
+      );
+      return;
+    }
+    Navigator.pop(context);
   }
 }

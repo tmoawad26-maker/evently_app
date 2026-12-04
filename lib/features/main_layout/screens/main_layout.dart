@@ -1,5 +1,8 @@
+import 'package:evently_app/core/providers/events_provider.dart';
+import 'package:evently_app/core/services/firebase_utils.dart';
 import 'package:evently_app/core/utils/app_text_styles.dart';
 import 'package:evently_app/features/home/manager/providers/layout_provider.dart';
+import 'package:evently_app/features/home/models/event_model.dart';
 import 'package:evently_app/features/home/screens/home_screen.dart';
 import 'package:evently_app/features/main_layout/models/tab_model.dart';
 import 'package:evently_app/features/profile/profile_screen.dart';
@@ -9,6 +12,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 import '../../../core/utils/app_colors.dart';
+import '../../../core/utils/assets.dart';
 import '../../favourite/screens/favourite_screen.dart';
 
 class MainLayout extends StatefulWidget {
@@ -38,6 +42,9 @@ class _MainLayoutState extends State<MainLayout> {
               ? AppColors.onPrimaryLight
               : AppColors.scaffoldBackgroundColorDark,
           onTap: (index) {
+            if(index == 1){
+              context.read<EventsProvider>().getFavouriteEvents();
+            }
             setState(() {
               _selectedIndex = index;
             });
@@ -62,9 +69,19 @@ class _MainLayoutState extends State<MainLayout> {
               .toList(),
         ),
         floatingActionButton: FloatingActionButton(
-          onPressed: () {},
+          onPressed: () {
+            FirebaseUtils.addEvent(
+              Event(
+                date: DateTime.timestamp().toString(),
+                eventType: 'Computer Science',
+                title: 'Intro to programming',
+                imagePath: Assets.imagesSportLight,
+                description: 'the computer ......',
+              ),
+            );
+          },
           shape: CircleBorder(),
-          
+
           child: Icon(
             Icons.add,
             size: 26.sp,

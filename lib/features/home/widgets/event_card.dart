@@ -7,16 +7,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class EventCard extends StatelessWidget {
   const EventCard({
     required this.event,
-    required this.image,
-    required this.isFavorite,
-    required this.onFavoriteTap,
-    super.key
+    super.key,
+     required this.onFavouriteTap
   });
 
-  final EventModel event;
-  final String image;
-  final bool isFavorite;
-  final VoidCallback onFavoriteTap;
+  final Event event;
+  final VoidCallback onFavouriteTap;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +31,7 @@ class EventCard extends StatelessWidget {
           Positioned.fill(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(11.r),
-              child: Image.asset(image, fit: BoxFit.cover),
+              child: Image.asset(event.imagePath, fit: BoxFit.cover),
             ),
           ),
           Positioned(
@@ -80,13 +76,13 @@ class EventCard extends StatelessWidget {
                   ),
                   SizedBox(width: 8.w),
                   InkWell(
-                    onTap: onFavoriteTap,
+                    onTap: onFavouriteTap,
                     borderRadius: BorderRadius.circular(20.r),
                     child: Padding(
                       padding: EdgeInsets.all(3.r),
                       child: Icon(
-                        isFavorite ? Icons.favorite : Icons.favorite_border,
-                        color: isFavorite
+                        event.isFavourite ? Icons.favorite : Icons.favorite_border,
+                        color: event.isFavourite
                             ? AppColors.primaryLight
                             : theme.colorScheme.primary,
                         size: 23.sp,

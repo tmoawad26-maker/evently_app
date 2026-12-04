@@ -4,12 +4,12 @@ import 'package:evently_app/l10n/app_localizations.dart';
 class EventCategoryModel {
   final String id;
   final IconData iconPath;
-  final String text;
+  final String name;
 
   EventCategoryModel({
     required this.id,
     required this.iconPath,
-    required this.text,
+    required this.name,
   });
   String localizedText(AppLocalizations l10n) => switch (id) {
     'sport' => l10n.categorySport,
@@ -17,21 +17,22 @@ class EventCategoryModel {
     'meeting' => l10n.categoryMeeting,
     'book_club' => l10n.categoryBookClub,
     'exhibition' => l10n.categoryExhibition,
-    _ => text,
+    _ => name,
   };
   static List<EventCategoryModel> tabBars = [
-    EventCategoryModel(id: 'sport', iconPath: Icons.sports, text: 'Sport'),
-    EventCategoryModel(id: 'birthday', iconPath: Icons.cake, text: 'BirthDay'),
-    EventCategoryModel(id: 'meeting', iconPath: Icons.groups, text: 'Meeting'),
+    EventCategoryModel(id: 'all', iconPath: Icons.grid_view_rounded, name: 'All'),
+    EventCategoryModel(id: 'sport', iconPath: Icons.sports, name: 'Sport'),
+    EventCategoryModel(id: 'birthday', iconPath: Icons.cake, name: 'BirthDay'),
+    EventCategoryModel(id: 'meeting', iconPath: Icons.groups, name: 'Meeting'),
     EventCategoryModel(
       id: 'book_club',
       iconPath: Icons.menu_book,
-      text: 'Book Club',
+      name: 'Book Club',
     ),
     EventCategoryModel(
       id: 'exhibition',
       iconPath: Icons.museum,
-      text: 'Exhibition',
+      name: 'Exhibition',
     ),
   ];
 }

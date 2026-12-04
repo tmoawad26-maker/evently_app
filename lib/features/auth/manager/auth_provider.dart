@@ -1,15 +1,13 @@
-import 'package:evently_app/features/auth/services/firebase_utils.dart';
 import 'package:evently_app/features/auth/models/app_user.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import '../../../core/services/firebase_utils.dart';
 
 class AuthProvider extends ChangeNotifier {
-  AuthProvider(this.firebaseService);
-
-  final FirebaseUtils firebaseService;
   String _errorMessage = '';
   String get errorMessage => _errorMessage;
   bool isLoading = false;
+
+  AuthProvider();
 
   Future<AppUser?> register(String email, String password, String name) async {
     isLoading = true;
@@ -17,7 +15,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      return await firebaseService.signUp(
+      return await FirebaseUtils.signUp(
         email: email,
         password: password,
         name: name,
@@ -37,7 +35,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      await firebaseService.signIn(email: email, password: password);
+      await FirebaseUtils.signIn(email: email, password: password);
       return true;
     } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');
@@ -50,9 +48,10 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> resetPassword({required String email}) async {
     isLoading = true;
+    _errorMessage = '';
     notifyListeners();
     try {
-      await firebaseService.resetPassword(email: email);
+      await FirebaseUtils.resetPassword(email: email);
     } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');
     }
@@ -61,11 +60,15 @@ class AuthProvider extends ChangeNotifier {
   }
   Future<void> logOut() async {
     isLoading = true;
+    _errorMessage = '';
     notifyListeners();
     try {
-      await firebaseService.logOut();
+      await FirebaseUtils.logOut();
     } catch (e) {
       _errorMessage = e.toString().replaceFirst('Exception: ', '');
+    } finally {
+      isLoading = false;
+      notifyListeners();
     }
   }
 }
