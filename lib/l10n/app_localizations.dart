@@ -548,6 +548,78 @@ abstract class AppLocalizations {
   /// **'Exhibition'**
   String get categoryExhibition;
 
+  /// No description provided for @addEventTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Event'**
+  String get addEventTitle;
+
+  /// No description provided for @eventTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get eventTitleLabel;
+
+  /// No description provided for @eventTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Title'**
+  String get eventTitleHint;
+
+  /// No description provided for @eventTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter an event title'**
+  String get eventTitleRequired;
+
+  /// No description provided for @eventDescriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get eventDescriptionLabel;
+
+  /// No description provided for @eventDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Description....'**
+  String get eventDescriptionHint;
+
+  /// No description provided for @eventDescriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter an event description'**
+  String get eventDescriptionRequired;
+
+  /// No description provided for @eventDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Date'**
+  String get eventDateLabel;
+
+  /// No description provided for @chooseDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get chooseDate;
+
+  /// No description provided for @eventTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Event Time'**
+  String get eventTimeLabel;
+
+  /// No description provided for @chooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose time'**
+  String get chooseTime;
+
+  /// No description provided for @addEventButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add event'**
+  String get addEventButton;
+
   /// No description provided for @eventBirthdayTitle.
   ///
   /// In en, this message translates to:
@@ -607,6 +679,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'25 Jan'**
   String get eventBookClubDate;
+
+  /// No description provided for @no_found_event.
+  ///
+  /// In en, this message translates to:
+  /// **'No events found'**
+  String get no_found_event;
 }
 
 class _AppLocalizationsDelegate

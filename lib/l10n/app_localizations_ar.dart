@@ -247,6 +247,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get categoryExhibition => 'معرض';
 
   @override
+  String get addEventTitle => 'إضافة فعالية';
+
+  @override
+  String get eventTitleLabel => 'العنوان';
+
+  @override
+  String get eventTitleHint => 'عنوان الفعالية';
+
+  @override
+  String get eventTitleRequired => 'يرجى إدخال عنوان الفعالية';
+
+  @override
+  String get eventDescriptionLabel => 'الوصف';
+
+  @override
+  String get eventDescriptionHint => 'وصف الفعالية....';
+
+  @override
+  String get eventDescriptionRequired => 'يرجى إدخال وصف الفعالية';
+
+  @override
+  String get eventDateLabel => 'تاريخ الفعالية';
+
+  @override
+  String get chooseDate => 'اختر التاريخ';
+
+  @override
+  String get eventTimeLabel => 'وقت الفعالية';
+
+  @override
+  String get chooseTime => 'اختر الوقت';
+
+  @override
+  String get addEventButton => 'إضافة فعالية';
+
+  @override
   String get eventBirthdayTitle => 'حفل عيد ميلاد';
 
   @override
@@ -275,4 +311,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get eventBookClubDate => '٢٥ يناير';
+
+  @override
+  String get no_found_event => 'لا يوجد ايفنتات';
 }

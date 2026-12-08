@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math';
+
 import 'package:evently_app/core/services/firebase_utils.dart';
 import 'package:evently_app/features/home/models/event_model.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -9,6 +12,9 @@ class EventsProvider extends ChangeNotifier {
   bool isLoading = false;
   String? errorMessage;
   List<Event> favouriteEvents = [];
+  List<String> selectedImage = [];
+  List<Event> filterEventList = [];
+
   Future<void> addEvents(Event event) async {
     errorMessage = null;
     isLoading = true;
@@ -25,7 +31,7 @@ class EventsProvider extends ChangeNotifier {
     }
   }
 
-  /// get all  events
+  /// get all events
   Future<void> getEvents() async {
     errorMessage = null;
     isLoading = true;
@@ -42,8 +48,15 @@ class EventsProvider extends ChangeNotifier {
 
   /// Filter events by event type
   List<Event> eventsForCategory(String eventType) {
-    if (eventType == 'All') return events;
-    return events.where((event) => event.eventType == eventType).toList();
+    // List<Event> filterList = [];
+    if (eventType == 'All') {
+      return events;
+    } else {
+      events = filterEventList
+          .where((event) => event.eventType == eventType)
+          .toList();
+      return events;
+    }
   }
 
   void toggleFavourites(Event event) {
@@ -59,6 +72,13 @@ class EventsProvider extends ChangeNotifier {
 
   void streamEvents() {
     FirebaseUtils.streamEvents().listen((event) {
+      events = event;
+      notifyListeners();
+    });
+  }
+
+  StreamSubscription<List<Event>> getFilterEvents(String eventName) {
+    return FirebaseUtils.getFilterEvents(eventName).listen((event) {
       events = event;
       notifyListeners();
     });

@@ -75,6 +75,18 @@
   "categoryMeeting": "اجتماع",
   "categoryBookClub": "نادي الكتاب",
   "categoryExhibition": "معرض",
+  "addEventTitle": "إضافة فعالية",
+  "eventTitleLabel": "العنوان",
+  "eventTitleHint": "عنوان الفعالية",
+  "eventTitleRequired": "يرجى إدخال عنوان الفعالية",
+  "eventDescriptionLabel": "الوصف",
+  "eventDescriptionHint": "وصف الفعالية....",
+  "eventDescriptionRequired": "يرجى إدخال وصف الفعالية",
+  "eventDateLabel": "تاريخ الفعالية",
+  "chooseDate": "اختر التاريخ",
+  "eventTimeLabel": "وقت الفعالية",
+  "chooseTime": "اختر الوقت",
+  "addEventButton": "إضافة فعالية",
   "eventBirthdayTitle": "حفل عيد ميلاد",
   "eventMeetingTitle": "اجتماع لتحديث أسلوب التطوير",
   "eventExhibitionTitle": "معرض الفن والتصميم",
@@ -84,5 +96,6 @@
   "eventMeetingDate": "٢٢ يناير",
   "eventExhibitionDate": "٢٣ يناير",
   "eventSportDate": "٢٤ يناير",
-  "eventBookClubDate": "٢٥ يناير"
+  "eventBookClubDate": "٢٥ يناير",
+  "no_found_event":  "لا يوجد ايفنتات"
 }

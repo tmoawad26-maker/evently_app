@@ -4,11 +4,11 @@ import 'package:evently_app/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class EventCard extends StatelessWidget {
-  const EventCard({
+class EventItem extends StatelessWidget {
+  const EventItem({
     required this.event,
     super.key,
-     required this.onFavouriteTap
+    required this.onFavouriteTap,
   });
 
   final Event event;
@@ -19,7 +19,7 @@ class EventCard extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     return Container(
-      height: 184.h,
+      height: 210.h,
       padding: EdgeInsets.all(6.r),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
@@ -63,15 +63,35 @@ class EventCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(10.r),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
-                    child: Text(
-                      event.localizedTitle(l10n),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodyLarge?.copyWith(
-                        fontWeight: FontWeight.w500,
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          event.localizedTitle(l10n),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        if (event.description.trim().isNotEmpty) ...[
+                          SizedBox(height: 3.h),
+                          Text(
+                            event.description,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurface.withValues(
+                                alpha: .7,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   SizedBox(width: 8.w),
@@ -81,7 +101,9 @@ class EventCard extends StatelessWidget {
                     child: Padding(
                       padding: EdgeInsets.all(3.r),
                       child: Icon(
-                        event.isFavourite ? Icons.favorite : Icons.favorite_border,
+                        event.isFavourite
+                            ? Icons.favorite
+                            : Icons.favorite_border,
                         color: event.isFavourite
                             ? AppColors.primaryLight
                             : theme.colorScheme.primary,
