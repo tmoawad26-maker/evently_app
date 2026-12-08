@@ -58,14 +58,17 @@ class FirebaseUtils {
       throw Exception(e.toString());
     }
   }
-
-  static Future<void> addUserInFirestore(AppUser user) async {
+    /// todo: store user in firestore
+  static Future<void> addUserInFirestore(AppUser user)  async {
      CollectionReference<AppUser> userCollectionRef = userCollection();
      DocumentReference<AppUser> userDocRef = userCollectionRef.doc(user.id);
-
-         await userDocRef.set(user);
+          userDocRef.set(user);
   }
-
+  /// todo: get users in firestore
+    static Future<AppUser?> readUserInFirestore(String userId) async {
+     DocumentSnapshot<AppUser> documentSnapshot = await  userCollection().doc(userId).get();
+     return  documentSnapshot.data();
+  }
   static Future<AppUser?> signIn({
     required String email,
     required String password,
@@ -76,11 +79,11 @@ class FirebaseUtils {
         password: password,
       );
       // credential.user?.updateDisplayName(name);
-      final snapshots = await userCollection().doc(credential.user?.uid).get();
-      return snapshots.data();
+      readUserInFirestore(credential.user?.uid ?? "");
     } on FirebaseAuthException catch (e) {
       throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
     }
+    return null;
   }
 
   static Future<void> resetPassword({required String email}) async {
