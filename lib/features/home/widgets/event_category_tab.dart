@@ -5,13 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class EventCategoryTab extends StatelessWidget {
-  const EventCategoryTab({super.key});
-
+  const EventCategoryTab({super.key, this.onTap, this.categories});
+  final void Function(int)? onTap;
+  final List<EventCategoryModel>? categories;
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
     final tabController = DefaultTabController.of(context);
+    final categories = this.categories ?? EventCategoryModel.tabBars;
 
     return TabBar(
       indicator: BoxDecoration(
@@ -21,6 +23,7 @@ class EventCategoryTab extends StatelessWidget {
       labelColor: theme.colorScheme.onPrimary,
       labelStyle: theme.textTheme.titleMedium,
       isScrollable: true,
+      onTap: onTap,
       tabAlignment: .start,
       indicatorSize: TabBarIndicatorSize.tab,
       dividerHeight: 0,
@@ -28,14 +31,7 @@ class EventCategoryTab extends StatelessWidget {
       labelPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       unselectedLabelColor: theme.colorScheme.primary,
       tabs: [
-        // ActiveCategoryTab(
-        //   controller: tabController,
-        //   index: 0,
-        //   text: l10n.categoryAll,
-        //   icon: Icons.grid_view_rounded,
-        //   theme: theme,
-        // ),
-        ...EventCategoryModel.tabBars.asMap().entries.map((entry) {
+        ...categories.asMap().entries.map((entry) {
           final category = entry.value;
           return ActiveCategoryTab(
             controller: tabController,

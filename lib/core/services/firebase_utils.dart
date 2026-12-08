@@ -50,13 +50,20 @@ class FirebaseUtils {
       );
       // userCredential.user?.updateDisplayName(name);
       /// add user in user collection
-      userCollection().doc(user.id).set(user);
+      await addUserInFirestore(user);
       return user;
     } on FirebaseAuthException catch (e) {
       throw Exception(_firebaseFailure.getFirebaseAuthErrorMessage(e));
     } catch (e) {
       throw Exception(e.toString());
     }
+  }
+
+  static Future<void> addUserInFirestore(AppUser user) async {
+     CollectionReference<AppUser> userCollectionRef = userCollection();
+     DocumentReference<AppUser> userDocRef = userCollectionRef.doc(user.id);
+
+         await userDocRef.set(user);
   }
 
   static Future<AppUser?> signIn({
@@ -124,17 +131,39 @@ class FirebaseUtils {
     }
   }
   /// get list of events (real time read)
-    static  Stream<List<Event>> streamEvents(){
-      final uid = _firebaseAuth.currentUser?.uid;
-      final snapshots = eventCollection(uid!).snapshots().map((event) =>
-         event.docs.map((doc) => doc.data(),).toList());
-      return snapshots;
+  static Stream<List<Event>> streamEvents() {
+    final uid = _firebaseAuth.currentUser?.uid;
+    if (uid == null) {
+      return Stream.error(Exception('Sign in to view events.'));
     }
+
+    return eventCollection(uid).orderBy('dateTime')
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map((doc) => doc.data()).toList());
+  }
+
+  static Stream<List<Event>> getFilterEvents(String eventType) {
+    // The All tab represents the complete collection, not an event type.
+    if (eventType.toLowerCase() == 'all') {
+      return streamEvents();
+    }
+
+    final uid = _firebaseAuth.currentUser?.uid;
+    if (uid == null) {
+      return Stream.error(Exception('Sign in to view events.'));
+    }
+
+    return eventCollection(uid)
+        .where('eventType', isEqualTo: eventType).orderBy('dateTime')
+        .snapshots()
+        .map((snapshot) => snapshot.docs.map((doc) => doc.data()).toList());
+  }
+
   static Future<List<Event>> getFavouriteEvents() async {
     final uid = _firebaseAuth.currentUser?.uid;
     final querySnapshots = await eventCollection(
       uid!,
-    ).where(FirebaseConstants.isFavourite, isEqualTo: true).get();
+    ).where(FirebaseConstants.isFavourite, isEqualTo: true).orderBy("dateTime").get();
    return  querySnapshots.docs.map((doc) => doc.data(),).toList();
   }
 

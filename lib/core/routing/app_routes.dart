@@ -1,4 +1,5 @@
 import 'package:evently_app/core/routing/routes.dart';
+import 'package:evently_app/features/addevent/add_event_screen.dart';
 import 'package:evently_app/features/auth/screens/forgot_password_screen.dart';
 import 'package:evently_app/features/auth/screens/login_screen.dart';
 import 'package:evently_app/features/auth/screens/register_screen.dart';
@@ -29,6 +30,8 @@ class AppRoutes {
         return MaterialPageRoute(builder: (_) => HomeScreen());
       case RouteName.profileRoute:
         return MaterialPageRoute(builder: (_) => ProfileScreen());
+      case RouteName.addEventRoute:
+        return MaterialPageRoute(builder: (_) => AddEventScreen());
       default:
         return MaterialPageRoute(
           builder: (_) => Scaffold(

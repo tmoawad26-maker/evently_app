@@ -250,6 +250,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryExhibition => 'Exhibition';
 
   @override
+  String get addEventTitle => 'Add Event';
+
+  @override
+  String get eventTitleLabel => 'Title';
+
+  @override
+  String get eventTitleHint => 'Event Title';
+
+  @override
+  String get eventTitleRequired => 'Please enter an event title';
+
+  @override
+  String get eventDescriptionLabel => 'Description';
+
+  @override
+  String get eventDescriptionHint => 'Event Description....';
+
+  @override
+  String get eventDescriptionRequired => 'Please enter an event description';
+
+  @override
+  String get eventDateLabel => 'Event Date';
+
+  @override
+  String get chooseDate => 'Choose date';
+
+  @override
+  String get eventTimeLabel => 'Event Time';
+
+  @override
+  String get chooseTime => 'Choose time';
+
+  @override
+  String get addEventButton => 'Add event';
+
+  @override
   String get eventBirthdayTitle => 'This is a Birthday Party';
 
   @override
@@ -278,4 +314,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventBookClubDate => '25 Jan';
+
+  @override
+  String get no_found_event => 'No events found';
 }

@@ -47,7 +47,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final l10n = AppLocalizations.of(context)!;
     final validator = AuthValidator(l10n);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accent = isDark ? AppColors.primaryDark : AppColors.primaryLight;
     final muted = isDark
         ? AppColors.unSelectIconColorDark
         : AppColors.authMutedLight;
@@ -65,7 +64,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      CustomAppBar(accent: accent, l10n: l10n, isDark: isDark),
+                      CustomAppBar(l10n: l10n, isDark: isDark),
                       SizedBox(height: 12.h),
                       Image.asset(
                         Assets.imagesChangeSetting,

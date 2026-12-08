@@ -74,6 +74,18 @@
   "categoryMeeting": "Meeting",
   "categoryBookClub": "Book Club",
   "categoryExhibition": "Exhibition",
+  "addEventTitle": "Add Event",
+  "eventTitleLabel": "Title",
+  "eventTitleHint": "Event Title",
+  "eventTitleRequired": "Please enter an event title",
+  "eventDescriptionLabel": "Description",
+  "eventDescriptionHint": "Event Description....",
+  "eventDescriptionRequired": "Please enter an event description",
+  "eventDateLabel": "Event Date",
+  "chooseDate": "Choose date",
+  "eventTimeLabel": "Event Time",
+  "chooseTime": "Choose time",
+  "addEventButton": "Add event",
   "eventBirthdayTitle": "This is a Birthday Party",
   "eventMeetingTitle": "Meeting for Updating The Development Method",
   "eventExhibitionTitle": "Art and Design Exhibition",
@@ -83,5 +95,6 @@
   "eventMeetingDate": "22 Jan",
   "eventExhibitionDate": "23 Jan",
   "eventSportDate": "24 Jan",
-  "eventBookClubDate": "25 Jan"
+  "eventBookClubDate": "25 Jan",
+  "no_found_event":  "No events found"
 }

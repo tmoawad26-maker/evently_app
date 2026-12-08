@@ -31,6 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final theme = Theme.of(context);
     final user = FirebaseAuth.instance.currentUser?.email;
     final themeProvider = context.read<ThemeProvider>();
+    final eventsProvider = context.watch<EventsProvider>();
 
     return SafeArea(
       child: DefaultTabController(
@@ -51,19 +52,28 @@ class _HomeScreenState extends State<HomeScreen> {
                 SizedBox(height: 12.h),
 
                 Expanded(
-                  child: context.watch<EventsProvider>().isLoading ?
-                  Center(child: CircularProgressIndicator(
-                    color: theme.colorScheme.primary,
-                  ),) :
-                  TabBarView(
-                    children: [
-                      ...EventCategoryModel.tabBars.map(
-                        (category) => EventListView(
-                          events: context.watch<EventsProvider>().events,
+                  child: eventsProvider.isLoading
+                      ? Center(
+                          child: CircularProgressIndicator(
+                            color: theme.colorScheme.primary,
+                          ),
+                        )
+                      : eventsProvider.errorMessage != null
+                      ? Center(child: Text(eventsProvider.errorMessage!))
+                      : TabBarView(
+                          children: EventCategoryModel.tabBars.map((category) {
+                            final categoryEvents = category.id == 'all'
+                                ? eventsProvider.events
+                                : eventsProvider.events
+                                      .where(
+                                        (event) =>
+                                            event.eventType == category.id,
+                                      )
+                                      .toList();
+
+                            return EventListView(events: categoryEvents);
+                          }).toList(),
                         ),
-                      ),
-                    ],
-                  ),
                 ),
               ],
             ),
